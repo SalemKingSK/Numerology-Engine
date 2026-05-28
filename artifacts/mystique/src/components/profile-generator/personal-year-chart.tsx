@@ -1,30 +1,8 @@
 
-import React, { useMemo, useState, useRef, useEffect } from 'react';
+import React, { useMemo, useState, useRef, useCallback, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { getCompoundForPYN } from '../../lib/numerology/chaldean-pyn-compounds';
-import { Line } from 'react-chartjs-2';
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Tooltip,
-  Filler,
-  Title,
-  type ChartData,
-} from 'chart.js';
-import annotationPlugin from 'chartjs-plugin-annotation';
-
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Tooltip,
-  Filler,
-  Title,
-  annotationPlugin
-);
+import { ChevronLeft, ChevronRight, ZapIcon } from 'lucide-react';
 
 interface PersonalYearData {
   year: number;
@@ -48,93 +26,86 @@ interface PersonalYearChartProps {
   onYearSelect: (data: PersonalYearData | null) => void;
 }
 
-const PERSONAL_YEAR_MEANINGS: { [key: number]: string } = {
-    1: `PERSONAL YEAR 1 – AN ACTIVE YEAR OF ADJUSTMENT This is an extremely powerful doing year for personal growth and expression as we adjust to the changes wrought during the now-concluded PY9. The power of this year encourages us to dare to be different as we improve in self-confidence and extricate ourselves from the limitations religion-dominated society feels justified in inflicting upon its faithful. This is an excellent year for the breaking of old habits. Indeed, adaptation to a new lifestyle invariably demands such severance. It is especially powerful year for improving ourselves financially and for buying and selling on a wide scale, such as with real estate, business interests and investments. However, the most significant and permanent success will only be achieved when people's motives are genuinely for the common good, free of personal greed and recklessness. Ruling 1 people will find adaptation so effortless this year that they can be easily lulled into an attitude of frivolity. They must be careful to avoid recklessness, especially in financial matters, and take heed not to succumb to egocentricity. With appropriate self-discipline, they will find it a year of significant material growth and personal popularity.
-
-ESOTERIC: THE BURDEN OF THE ARCHITECT. It’s a year of radical isolation. You are the only one who can see the vision. It requires the "death" of your former identity to make room for the new seed.`,
-    2: `PERSONAL YEAR 2 – A SPIRITUAL GROWTH YEAR OF SHARING Though not with the power of a peak number, this is a year in which its own powerful nature can be significant enough to cause many a turbulent personality to embrace calmness. Spiritual development is the primary feature of this year with an enhanced awareness of life's more subtle qualities. Rather than being a year of major change, it is one in which the development of emotional control, spiritual awareness and accentuated intuition can be expected. Central to the growth under this year's vibration is the need to actively develop the power of meditation. By this means, more than any other, the body's cellular alignment is restored to achieve the inner power we all want as our limitless energy reserve and our magnetic essence. By this means, we learn to be in command of our emotions, to act rather than react, to replace uncertainty and doubt with confidence and security, and to wisely discriminate between the more important and the less important aspects of our daily life. Following the two previous years of progress, some people develop a tendency to rest on their laurels or lapse into complacency. It is then that negativity takes the opportunity to develop those reactive emotions of fear, nervousness, argumentativeness and insecurity that can sometimes manifest in the most unexpected ways to make an otherwise likeable person seem quite obnoxious or unbearably power-crazed. Realise it as a year for cooperation, for working together in one or more partnerships (home, work, sports, and so on). To satisfactorily achieve this, we need to be more loving and more accepting – further growth aspects of this year. Ruling 2 and Ruling 11 people will be especially susceptible to the increased sensitivity accompanying this year's vibrations. It should not be surprising for them if their psychic awareness takes on a significantly elevated level of expression, almost projecting their consciousness into another dimension. Their cooperation with this development by allowing adequate time for meditation and spiritual studies will be powerfully beneficial for their own understanding of its power, as well as for their role in guiding others.
-
-ESOTERIC: THE PSYCHIC SPONGE. This isn't just about "waiting"; it's about developing extreme receptivity. You are learning to be "second" so you can understand the nuances of energy and intuition.`,
-    3: `PERSONAL YEAR 3 – A MIND-EXPANSIVE YEAR Between the peak PYNs and the trough of the PY4 comes this year of surprisingly intensified mental power that provides the appropriate rounded development for this portion of the Personal Year cycle. Under this vibration, our thinking and observing faculties are attuned to an acute peak of alertness. It is a year when the intellect thirsts for knowledge and expression. For some, it could involve study of an academic nature. Others might prefer to investigate life and its philosophies, while some might seek enlightenment through personal growth. The usual means of mental expansion this year are either through an educational course or extensive travel. Whatever the choice, it is important to realise that this year is one in which the further development of memory is vital, for the 3 vibration is the gateway to the mind through memory. We should always realise that memory is the foundation of self-esteem and self-confidence, as well as the bridge between our conscious and unconscious minds. The continual alertness and growing capacity of our memory is invariably distinguishable between the ageing and the ageless people. On the lighter side of the PY3, we should recognize the need for balance by ensuring that time is allowed in our lives for humour, happy occasions, bright company and the appreciation of a good joke. Ruling 3 people will be especially attuned to this year's vibrations, but they must learn to control their high level of rationality to ensure that it does not swamp their feelings. For them, the enhanced mental alertness they will experience this year needs to be channelled into avenues of constructive and expansive awareness for their personal satisfaction and for the peace of mind of those with whom they associate (who may otherwise grow tired of an overbalanced mentality and become the subject of frequent destructive criticism).
-
-ESOTERIC: THE MASK AND THE MIRROR. It is the "adolescence" of the cycle. The challenge is moving beyond superficial charm to find authentic self-expression. It’s about the vulnerability of being truly seen.`,
-    4: `PERSONAL YEAR 4 — A YEAR OF CONSOLIDATION Physical and material factors dominate this trough year. Rest and stability are vital to regenerate and consolidate the previous five years' development. It is a year of squaring (as symbolised geometrically by the four-sided figure), when everything is brought to a reckoning and the unwanted aspects are eliminated, as a vine is pruned in winter to make way for the coming new growth the following spring. This is an ideal year for integrating Basic Self (body and emotions) Conscious Self (thoughts and ideas) with High Self (the eternal soul). Those who do not follow the need for time out to relax and adjust could find themselves in a state of disharmony, leading to frustration, confusion and fear. Any attempt at major changes in affairs or lifestyles during this year are rarely successful, leading instead to material loss in either finances, health or both. People who are usually regarded as being highly strung, whose nerves are ever tense and whose sensitivities are acute, should be especially careful to avoid any disharmony in their dealings with others this year. For them, a relaxed vacation will be most beneficial. Ruling 4 people cannot be blamed for feeling quite frustrated under this year's vibrations. Invariably, they will fail to recognise it as a year of consolidation, trying instead to maintain the impetus of the progress achieved during the previous four years. As a result, their nerves take a severe battering. For them, increased rest and reduced emotional disturbances (such as avoiding TV, movie "thrillers," and domestic or work arguments) will help reduce the toll on their health. The inclusion in their diet of adequate B-complex vitamins will be of enormous help in restoring nerve energy, as will appropriate homoeopathic nerve tonics; but addictive drugs should be avoided, for they only incite secondary problems. Ruling 22/4 people should accept the same advice, but with the additional suggestion that they recognize their more spiritual essence and organise their daily routines to permit periods for meditation and relaxation. Additional spiritual nourishment for them includes time to read appropriate spiritual books, listen to harmonious music or, more ideally, become involved in creating music or writing books aided by their powerful intuition.
-
-ESOTERIC: THE ANVIL. While most call this "hard work," it is actually about ancestral patterns. It is the year you confront the foundations laid by your parents and society. It feels restrictive because you are being compressed into a diamond. NOTE: This is an incubation period.`,
-    5: `PERSONAL YEAR 5 – A YEAR OF FREEDOM Spiritual and emotional factors prevail this year. Its vibrations span the gap between last year's trough and next year's creative mini-peak, igniting the power of freedom, generated by heightened psychic awareness and personal expression. This leads to the development of our talents to find release from material and social confinement, replacing them with a new focus on artistic expression, whether for a hobby or professionally. Some have launched the basis for a new career under this vibration. Others have discovered their freedom in a change of home, moving to the country and away from city confinement. Ruling 5 people will find this a year in which their desires for freedom become almost obsessive. However, they must realize that it is not always physical freedom they need, though it is sometimes easier to believe so, thereby rationalising and masking an emptiness in personal understanding. Their primary need is for freedom of expression, a quality that is comparatively new to human life but, thankfully, becoming more and more universal. Music, painting, pottery or any similar form of artistic expression provide the vent for our sensitivity and much needed nourishment for the nerves, helping us to develop that all-important personal calmness.
-
-ESOTERIC: THE CROSSROADS OF CHAOS. Beyond just "travel and change," this is a sensory recalibration. The universe throws a wrench in your Year 4 structures to see if you’ve become too rigid. It’s a test of your ability to remain centered while the world spins.`,
-    6: `PERSONAL YEAR 6 – A YEAR OF CREATIVITY This is the year of the mini-peak, its focus on accumulation of power that seeks vent through one's investment in creative time. New creative projects undertaken this year will have the most favourable aspects for success, especially if their underlying principle is directed toward the upliftment of humankind. It is a year in which the formation of any worthwhile business undertaking will considerably benefit. It is also a year of focus on the home and on personal relationships. Creative activities related to the home will receive a significant boost under this vibration. In the area of relationships, many are either secured or released as underlying integrity casts free any falseness or negativity. Persisting with such undesirable traits will ensure that this is a most difficult year, inciting intense anxiety, arguments and hatred. Clearly, the lesson of this year is to come to terms with facts as they are. It's also important to recognise what it is to have personal honesty and integrity, and a positive attitude. Then it will be a most rewarding year, crowned by happiness, creative achievement and sound financial success. Ruling 6 people are the most tested under this vibration, for the intensification of their creativity and personal integrity combine to make it a powerful, yet cleansing period. Those engaged in the positive aspects of the 6 will find their creativity boosted as they attain a new high in happiness. They would have it no other way. Though there are many Ruling 6s that have not yet seen the light, preferring to dwell in the mud-hole of negativity, adopting worry and anxiety as their trademarks. They are already sick and will only become sicker as their bodies become more enervated and their attitude to life leads to further loneliness. Adopting the positive, creative approach is their only answer.
-
-ESOTERIC: THE GOLDEN HANDCUFFS. Usually labeled "responsibility/family," the deeper meaning is The Karmic Mirror. You attract exactly the level of harmony (or discord) that you hold within. It’s a year of "Sacred Service" versus "Slavery".`,
-    7: `PERSONAL YEAR 7 – A TROUGH YEAR OF FOCUS Similar to the PY4, this is a trough year of consolidation when no major change should be undertaken. However, it is a highly significant year in which we learn to intensely focus on previous years’ growth with a view to better understand our life. As such, it is a vital year for learning through personal experience. For many, this implies sacrifice brought about by a failure to recognise and apply guidance from the higher powers and their own natural wisdom. When we live in thoughtless reaction, we expose ourselves to the need for firm corrective measures – prompt karma we might call it. Such sacrifices invariably result in the loss of money, health and or love. They always have a purpose, for they are designed to awaken and return us to the Path. It is wise to avoid any major changes in financial or domestic affairs during this year, for it is a period of stabilisation, as opposed to expansion, of pruning dead wood to make way for the new growth of the ensuring years. It is also a powerful teaching/sharing year in which frequent opportunities present themselves for guiding others toward our level of understanding. Ruling 7 people will often suffer seemingly severe hardships under this vibration but their experience will invariably appear far worse to the outsider. These people are not unfamiliar with sacrifice, for this is their established pattern of learning. And it will continue to be that way until they attain a sufficient degree of personal awareness and wisdom. Once this is achieved, they become excellent teachers, practical philosophers and helpers to humankind, thereby fulfilling the purpose intended by their Ruling Number.
-
-ESOTERIC: THE HOLY GHOSTING. Commonly called "spiritual introspection," it often manifests as a Dark Night of the Ego. It is a "bridge" year between the physical and the metaphysical. NOTE: This is an incubation period.`,
-    8: `PERSONAL YEAR 8 – A YEAR OF INDEPENDENCE AND WISDOM This is a year of rapid change as we emerge from a consolidating trough onto the steep rise toward our next peak and the start of a new cycle of growth and prosperity. Many new opportunities manifest under this vibration as we assert our independence with growing wisdom. For some, it will be in the form of a significant improvement in their financial affairs. For the majority, there will emerge a heightened spiritual independence in which they recognise how much emotional control and understanding they have achieved and how much more emphasis they now place on living (acting), rather than existing (reacting). Ruling 8 people have already acquired an appreciable measure of independence and wisdom to the extent that their living has been positive. Otherwise, they will have built around themselves an isolating wall, confusing aloofness with independence and experiencing difficulties in communicating with their close associates, whom they so often take for granted.
-
-ESOTERIC: THE MIRROR OF MERIT. It’s not just about "money and power." It is the Cosmic Harvest. In Year 8, the universe reflects your integrity back to you in material form. If you’ve worked with heart, it brings "expansion."`,
-    9: `PERSONAL YEAR 9 — THE PEAK YEAR OF CHANGE We commence by analysing this year first, because it is both the end of the old cycle and the commencement of the new. At the forefront of the major peak in the nine-year Personal Year cycle, it is the year in which change is set into motion. However, many aspects of the changes will not always be realised until later in the year or during the following year. These changes will vary considerably over the lifetime of each person, becoming especially pronounced during the twenty-seven-year duration of developing maturity through the Pyramids. General aspects of the Personal Year (PY) 9 include travel, change of home and or job, and the making of new and exciting friendships, often accompanied by the termination of some older relationships we have since outgrown. It is also an excellent year for squaring old debts and extending the hand of peace to anyone with whom we might be at variance. A strong sense of humanitarian responsibility, tolerance and improved understanding will noticeably prevail during this year. Ruling 9 people will be in no doubt as to the importance of this year, for they will feel its vibrant power in every action. It should be their year of notable success. As the crest of their cycle, it brings them to an increased level of personal responsibility and idealism in whatever humanitarian field they express themselves. Should they be already overly ambitious, this year will strengthen their enthusiasm for egocentric success and could incite them to a degree of recklessness that might lead to extremely painful lessons. Fanaticism, superiority and excessive seriousness can detract the individual from enjoying the excitement of this dramatic year.
-
-ESOTERIC: THE GREAT EMPTYING. Often feared as "endings," this is actually a Womb-like State. You are "burning the fields" so the soil can rest. The deeper work here is radical detachment.`,
+const PERSONAL_YEAR_MEANINGS: Record<number, string> = {
+  1: `PERSONAL YEAR 1 – AN ACTIVE YEAR OF ADJUSTMENT This is an extremely powerful doing year for personal growth and expression as we adjust to the changes wrought during the now-concluded PY9. The power of this year encourages us to dare to be different as we improve in self-confidence and extricate ourselves from the limitations religion-dominated society feels justified in inflicting upon its faithful. This is an excellent year for the breaking of old habits. Indeed, adaptation to a new lifestyle invariably demands such severance. It is especially powerful year for improving ourselves financially and for buying and selling on a wide scale, such as with real estate, business interests and investments. However, the most significant and permanent success will only be achieved when people's motives are genuinely for the common good, free of personal greed and recklessness. Ruling 1 people will find adaptation so effortless this year that they can be easily lulled into an attitude of frivolity. They must be careful to avoid recklessness, especially in financial matters, and take heed not to succumb to egocentricity. With appropriate self-discipline, they will find it a year of significant material growth and personal popularity.\n\nESOTERIC: THE BURDEN OF THE ARCHITECT. It's a year of radical isolation. You are the only one who can see the vision. It requires the "death" of your former identity to make room for the new seed.`,
+  2: `PERSONAL YEAR 2 – A SPIRITUAL GROWTH YEAR OF SHARING Though not with the power of a peak number, this is a year in which its own powerful nature can be significant enough to cause many a turbulent personality to embrace calmness. Spiritual development is the primary feature of this year with an enhanced awareness of life's more subtle qualities. Rather than being a year of major change, it is one in which the development of emotional control, spiritual awareness and accentuated intuition can be expected.\n\nESOTERIC: THE PSYCHIC SPONGE. This isn't just about "waiting"; it's about developing extreme receptivity. You are learning to be "second" so you can understand the nuances of energy and intuition.`,
+  3: `PERSONAL YEAR 3 – A MIND-EXPANSIVE YEAR Between the peak PYNs and the trough of the PY4 comes this year of surprisingly intensified mental power that provides the appropriate rounded development for this portion of the Personal Year cycle. Under this vibration, our thinking and observing faculties are attuned to an acute peak of alertness.\n\nESOTERIC: THE MASK AND THE MIRROR. It is the "adolescence" of the cycle. The challenge is moving beyond superficial charm to find authentic self-expression. It's about the vulnerability of being truly seen.`,
+  4: `PERSONAL YEAR 4 — A YEAR OF CONSOLIDATION Physical and material factors dominate this trough year. Rest and stability are vital to regenerate and consolidate the previous five years' development. It is a year of squaring, when everything is brought to a reckoning and the unwanted aspects are eliminated.\n\nESOTERIC: THE ANVIL. While most call this "hard work," it is actually about ancestral patterns. It is the year you confront the foundations laid by your parents and society. NOTE: This is an incubation period.`,
+  5: `PERSONAL YEAR 5 – A YEAR OF FREEDOM Spiritual and emotional factors prevail this year. Its vibrations span the gap between last year's trough and next year's creative mini-peak, igniting the power of freedom, generated by heightened psychic awareness and personal expression.\n\nESOTERIC: THE CROSSROADS OF CHAOS. Beyond just "travel and change," this is a sensory recalibration. The universe throws a wrench in your Year 4 structures to see if you've become too rigid.`,
+  6: `PERSONAL YEAR 6 – A YEAR OF CREATIVITY This is the year of the mini-peak, its focus on accumulation of power that seeks vent through one's investment in creative time. New creative projects undertaken this year will have the most favourable aspects for success.\n\nESOTERIC: THE GOLDEN HANDCUFFS. Usually labeled "responsibility/family," the deeper meaning is The Karmic Mirror. You attract exactly the level of harmony (or discord) that you hold within.`,
+  7: `PERSONAL YEAR 7 – A TROUGH YEAR OF FOCUS Similar to the PY4, this is a trough year of consolidation when no major change should be undertaken. However, it is a highly significant year in which we learn to intensely focus on previous years' growth with a view to better understand our life.\n\nESOTERIC: THE HOLY GHOSTING. Commonly called "spiritual introspection," it often manifests as a Dark Night of the Ego. NOTE: This is an incubation period.`,
+  8: `PERSONAL YEAR 8 – A YEAR OF INDEPENDENCE AND WISDOM This is a year of rapid change as we emerge from a consolidating trough onto the steep rise toward our next peak and the start of a new cycle of growth and prosperity. Many new opportunities manifest under this vibration as we assert our independence with growing wisdom.\n\nESOTERIC: THE MIRROR OF MERIT. It's not just about "money and power." It is the Cosmic Harvest. In Year 8, the universe reflects your integrity back to you in material form.`,
+  9: `PERSONAL YEAR 9 — THE PEAK YEAR OF CHANGE We commence by analysing this year first, because it is both the end of the old cycle and the commencement of the new. At the forefront of the major peak in the nine-year Personal Year cycle, it is the year in which change is set into motion.\n\nESOTERIC: THE GREAT EMPTYING. Often feared as "endings," this is actually a Womb-like State. You are "burning the fields" so the soil can rest. The deeper work here is radical detachment.`,
 };
 
-const POWER_LEVELS: Record<number, number> = {
-  1: 10,
-  2: 6,
-  3: 5,
-  4: 2,
-  5: 5,
-  6: 8,
-  7: 2,
-  8: 7,
-  9: 10,
+const POWER_LEVELS: Record<number, number> = { 1:10, 2:6, 3:5, 4:2, 5:5, 6:8, 7:2, 8:7, 9:10 };
+
+const PYN_COLOUR: Record<number, string> = {
+  1:'#ef4444', 2:'#c084fc', 3:'#fbbf24', 4:'#34d399', 5:'#60a5fa',
+  6:'#f472b6', 7:'#818cf8', 8:'#f59e0b', 9:'#a78bfa'
 };
 
-const reduce = (num: number): number => {
-  let n = num;
-  while (n > 9) {
-    n = n.toString().split('').reduce((a, b) => a + Number(b), 0);
+const PYN_THEME: Record<number, { keyword: string; trough?: boolean; peak?: boolean }> = {
+  1: { keyword: 'Beginnings' },
+  2: { keyword: 'Partnership' },
+  3: { keyword: 'Expression' },
+  4: { keyword: 'Foundation', trough: true },
+  5: { keyword: 'Freedom' },
+  6: { keyword: 'Creativity', peak: true },
+  7: { keyword: 'Reflection', trough: true },
+  8: { keyword: 'Harvest' },
+  9: { keyword: 'Completion', peak: true },
+};
+
+const reduce = (n: number): number => {
+  let v = n;
+  while (v > 9) v = v.toString().split('').reduce((a, b) => a + Number(b), 0);
+  return v || 9;
+};
+
+const WINDOW = 9;
+const SVG_W = 900;
+const SVG_H = 260;
+const PAD = { l: 10, r: 10, t: 60, b: 50 };
+const PLOT_W = SVG_W - PAD.l - PAD.r;
+const PLOT_H = SVG_H - PAD.t - PAD.b;
+const X_STEP = PLOT_W / (WINDOW - 1);
+
+function xPos(i: number) { return PAD.l + i * X_STEP; }
+function yPos(power: number) { return PAD.t + PLOT_H - (power / 12) * PLOT_H; }
+
+function smoothPath(pts: [number, number][]): string {
+  if (pts.length < 2) return '';
+  let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [px, py] = pts[i - 1];
+    const [cx, cy] = pts[i];
+    const cpX = (px + cx) / 2;
+    d += ` C ${cpX.toFixed(1)} ${py.toFixed(1)}, ${cpX.toFixed(1)} ${cy.toFixed(1)}, ${cx.toFixed(1)} ${cy.toFixed(1)}`;
   }
-  return n || 9;
-};
+  return d;
+}
 
 export const PersonalYearChart: React.FC<PersonalYearChartProps> = ({
-  birthDay,
-  birthMonth,
-  birthYear,
-  onYearSelect,
+  birthDay, birthMonth, birthYear, onYearSelect,
 }) => {
-  const chartRef = useRef<ChartJS<'line', number[], number>>(null);
-  const [chartData, setChartData] = useState<ChartData<'line'>>({ datasets: [] });
-  const [selectedYearData, setSelectedYearData] = useState<PersonalYearData | null>(null);
+  const now = new Date();
+  const currentYear = now.getFullYear();
 
-  const { cycleData, currentIndex, currentPYN, currentPower, currentYear } = useMemo(() => {
-    // Use actual current date instead of hardcoded 2025/Jan 2026
-    const now = new Date();
-    const currentYear = now.getFullYear();
-
-    // Personal Year Number (PYN) calculation: reduce(day + month + current_calendar_year)
-    // This aligns the "Current" vertical line with the actual calendar year for a better user experience.
+  const { currentPYN, dataForYear } = useMemo(() => {
     const worldYear = String(currentYear).split('').reduce((a, c) => a + +c, 0);
     const birthSum = reduce(birthDay) + reduce(birthMonth);
-    let currentPYN = reduce(worldYear + birthSum);
-    if (currentPYN === 0) currentPYN = 9;
+    const currentPYN = reduce(worldYear + birthSum) || 9;
 
-    const cycleData: PersonalYearData[] = [];
-    // 4 in the past, current year, 9 in the future = 14 years total
-    for (let i = -4; i <= 9; i++) {
-      const yearOffset = i;
-      const displayYear = currentYear + yearOffset;
-      let pyn = ((currentPYN + yearOffset - 1) % 9) + 1;
+    function dataForYear(year: number): PersonalYearData {
+      const offset = year - currentYear;
+      let pyn = ((currentPYN + offset - 1) % 9) + 1;
       if (pyn <= 0) pyn += 9;
-
-      const power = POWER_LEVELS[pyn as keyof typeof POWER_LEVELS];
-      const cpd = getCompoundForPYN(birthDay, birthMonth, displayYear);
-      cycleData.push({
-        year: displayYear,
-        pyn,
-        power,
-        meaning: PERSONAL_YEAR_MEANINGS[pyn as keyof typeof PERSONAL_YEAR_MEANINGS] || '',
+      const power = POWER_LEVELS[pyn];
+      const cpd = getCompoundForPYN(birthDay, birthMonth, year);
+      return {
+        year, pyn, power,
+        meaning: PERSONAL_YEAR_MEANINGS[pyn] || '',
         ...(cpd ? {
           compound: cpd.compound,
           compoundName: cpd.name,
@@ -145,105 +116,385 @@ export const PersonalYearChart: React.FC<PersonalYearChartProps> = ({
           compoundIsKarmicDebt: cpd.isKarmicDebt,
           compoundIsMasterNumber: cpd.isMasterNumber,
         } : {}),
-      });
+      };
     }
 
-    const currentIndex = cycleData.findIndex(d => d.year === currentYear);
-    const currentPower = cycleData[currentIndex]?.power ?? 0;
+    return { currentPYN, dataForYear };
+  }, [birthDay, birthMonth, currentYear]);
 
-    return { cycleData, currentIndex, currentPYN, currentPower, currentYear };
-  }, [birthDay, birthMonth, birthYear]);
+  const [windowStart, setWindowStart] = useState(currentYear - 4);
+  const [selectedYear, setSelectedYear] = useState<PersonalYearData | null>(null);
+  const [slideDir, setSlideDir] = useState<'left' | 'right' | null>(null);
+  const [dragPx, setDragPx] = useState(0);
 
-  useEffect(() => {
-    const chart = chartRef.current;
-    if (!chart) return;
+  const containerRef = useRef<HTMLDivElement>(null);
+  const pointerStartX = useRef<number | null>(null);
+  const isDragging = useRef(false);
+  const didDrag = useRef(false);
 
-    const ctx = chart.ctx;
-    const gradient = ctx.createLinearGradient(0, 0, 0, chart.height);
-    gradient.addColorStop(0, 'rgba(255,0,255,0.55)');
-    gradient.addColorStop(1, 'rgba(255,0,255,0.05)');
+  const visibleData = useMemo(() =>
+    Array.from({ length: WINDOW }, (_, i) => dataForYear(windowStart + i)),
+    [windowStart, dataForYear]
+  );
 
-    setChartData({
-      labels: cycleData.map(d => d.year.toString()),
-      datasets: [
-        {
-          label: 'Proportion of Power',
-          data: cycleData.map(d => d.power),
-          borderColor: '#c8a84b',
-          backgroundColor: gradient,
-          fill: true,
-          tension: 0.4,
-          borderWidth: 5,
-          pointRadius: cycleData.map((_, i) => i === currentIndex ? 14 : 8),
-          pointBackgroundColor: cycleData.map((_, i) => i === currentIndex ? '#fceabb' : '#c8a84b'),
-          pointBorderColor: '#c8a84b',
-          pointBorderWidth: 3,
-          pointHitRadius: 30,
-        },
-      ],
-    });
-  }, [cycleData, currentIndex]);
+  const shiftWindow = useCallback((delta: number) => {
+    setSlideDir(delta > 0 ? 'left' : 'right');
+    setWindowStart(s => s + delta);
+    setTimeout(() => setSlideDir(null), 350);
+  }, []);
 
-  const options: any = {
-    responsive: true,
-    maintainAspectRatio: false,
-    interaction: { mode: 'nearest', intersect: false },
-    onClick: (_: any, elements: any[]) => {
-      if (elements.length > 0) {
-        const idx = elements[0].index;
-        const newSelectedYear = cycleData[idx];
-        setSelectedYearData(newSelectedYear);
-        onYearSelect(newSelectedYear);
-      } else {
-        setSelectedYearData(null);
-        onYearSelect(null);
-      }
-    },
-    scales: {
-      y: { display: false, min: 0, max: 12 },
-      x: {
-        ticks: { 
-          color: '#7a6228', 
-          font: { size: 12, family: 'Cinzel', weight: 'bold' },
-          maxRotation: 45,
-          minRotation: 45
-        },
-        grid: { color: 'rgba(200,168,75,0.1)' },
-      },
-    },
-    plugins: {
-      legend: { display: false },
-      title: { display: false },
-      tooltip: {
-        callbacks: {
-          label: (ctx: any) => {
-            const d = cycleData[ctx.dataIndex];
-            return `Year ${d.year} • PY ${d.pyn} • Power ${d.power}`;
-          },
-        },
-      },
-      annotation: {
-        annotations: {
-          current: {
-            type: 'line',
-            xMin: currentIndex,
-            xMax: currentIndex,
-            borderColor: 'rgba(200,168,75,0.55)',
-            borderDash: [6, 4],
-            borderWidth: 2,
-          },
-        },
-      },
-    },
-  };
+  const pxPerYear = useCallback(() => {
+    if (!containerRef.current) return SVG_W / WINDOW;
+    return containerRef.current.clientWidth / WINDOW;
+  }, []);
+
+  const onPointerDown = useCallback((e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest('button')) return;
+    pointerStartX.current = e.clientX;
+    isDragging.current = true;
+    didDrag.current = false;
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+  }, []);
+
+  const onPointerMove = useCallback((e: React.PointerEvent) => {
+    if (!isDragging.current || pointerStartX.current === null) return;
+    const dx = e.clientX - pointerStartX.current;
+    if (Math.abs(dx) > 4) didDrag.current = true;
+    setDragPx(dx);
+  }, []);
+
+  const onPointerUp = useCallback((e: React.PointerEvent) => {
+    if (!isDragging.current) return;
+    isDragging.current = false;
+    const dx = e.clientX - (pointerStartX.current ?? e.clientX);
+    const ppY = pxPerYear();
+    const yearsDelta = Math.round(-dx / ppY);
+    setDragPx(0);
+    pointerStartX.current = null;
+    if (Math.abs(dx) > 30 && yearsDelta !== 0) {
+      shiftWindow(yearsDelta);
+    }
+  }, [pxPerYear, shiftWindow]);
+
+  const handleDotClick = useCallback((d: PersonalYearData) => {
+    if (didDrag.current) return;
+    const next = selectedYear?.year === d.year ? null : d;
+    setSelectedYear(next);
+    onYearSelect(next);
+  }, [selectedYear, onYearSelect]);
+
+  // Drag-shifted x offset for smooth visual feedback (fractional during drag)
+  const dragYearOffset = dragPx / (pxPerYear());
+
+  const points: [number, number][] = visibleData.map((d, i) => {
+    const xi = xPos(i) + dragYearOffset * X_STEP;
+    return [xi, yPos(d.power)];
+  });
+
+  const pathD = smoothPath(points);
+  const fillD = pathD
+    ? `${pathD} L ${points[points.length - 1][0].toFixed(1)} ${SVG_H} L ${points[0][0].toFixed(1)} ${SVG_H} Z`
+    : '';
+
+  const currentYearIdx = visibleData.findIndex(d => d.year === currentYear);
 
   return (
-    <div className="glass-card p-6 rounded-2xl bg-[#09101e]/80">
-      <div style={{ height: '400px' }}>
-        <Line ref={chartRef} data={chartData} options={options} />
+    <div style={{ background: 'rgba(9,16,30,0.85)', borderRadius: '1.25rem', padding: '1.25rem', border: '1px solid rgba(212,175,55,0.15)' }}>
+      {/* Header */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
+        <div>
+          <div style={{ fontFamily: "'Cinzel',serif", fontSize: '0.65rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(212,175,55,0.7)' }}>
+            Personal Year Cycle
+          </div>
+          <div style={{ fontSize: '0.58rem', color: 'rgba(200,180,240,0.5)', marginTop: '0.1rem' }}>
+            {windowStart} – {windowStart + WINDOW - 1} · Drag or swipe to explore any era
+          </div>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+          <button
+            onClick={() => shiftWindow(-1)}
+            style={{ width: 28, height: 28, borderRadius: '50%', border: '1px solid rgba(212,175,55,0.3)', background: 'rgba(212,175,55,0.07)', color: 'rgba(212,175,55,0.8)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}
+            onMouseEnter={e => (e.currentTarget.style.background = 'rgba(212,175,55,0.18)')}
+            onMouseLeave={e => (e.currentTarget.style.background = 'rgba(212,175,55,0.07)')}
+          >
+            <ChevronLeft size={14} />
+          </button>
+          <button
+            onClick={() => { setWindowStart(currentYear - 4); setSlideDir(null); }}
+            style={{ fontSize: '0.55rem', fontFamily: "'Cinzel',serif", letterSpacing: '0.1em', padding: '0.2rem 0.55rem', borderRadius: '0.5rem', border: '1px solid rgba(212,175,55,0.25)', background: 'rgba(212,175,55,0.06)', color: 'rgba(212,175,55,0.7)', cursor: 'pointer', textTransform: 'uppercase' }}
+          >
+            Now
+          </button>
+          <button
+            onClick={() => shiftWindow(1)}
+            style={{ width: 28, height: 28, borderRadius: '50%', border: '1px solid rgba(212,175,55,0.3)', background: 'rgba(212,175,55,0.07)', color: 'rgba(212,175,55,0.8)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}
+            onMouseEnter={e => (e.currentTarget.style.background = 'rgba(212,175,55,0.18)')}
+            onMouseLeave={e => (e.currentTarget.style.background = 'rgba(212,175,55,0.07)')}
+          >
+            <ChevronRight size={14} />
+          </button>
+        </div>
       </div>
-      <p className="text-[0.6rem] font-cinzel text-purple-200/80 text-center mt-4 italic uppercase tracking-widest">
-        Personal Years cycle 1–9 • Click point for meaning
+
+      {/* SVG Chart */}
+      <div
+        ref={containerRef}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        style={{ cursor: isDragging.current ? 'grabbing' : 'grab', userSelect: 'none', touchAction: 'pan-y', overflow: 'hidden', borderRadius: '0.75rem' }}
+      >
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={windowStart}
+            initial={{ opacity: 0, x: slideDir === 'left' ? 20 : slideDir === 'right' ? -20 : 0 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            <svg
+              viewBox={`0 0 ${SVG_W} ${SVG_H}`}
+              style={{ width: '100%', height: 'auto', display: 'block' }}
+              onClick={e => e.stopPropagation()}
+            >
+              <defs>
+                <linearGradient id="pyc-fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="rgba(200,168,75,0.35)" />
+                  <stop offset="100%" stopColor="rgba(200,168,75,0.02)" />
+                </linearGradient>
+                <filter id="pyc-glow">
+                  <feGaussianBlur stdDeviation="2.5" result="b" />
+                  <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
+                <filter id="dot-glow">
+                  <feGaussianBlur stdDeviation="3" result="b" />
+                  <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
+              </defs>
+
+              {/* Horizontal power-level guidelines */}
+              {[2, 5, 8, 10].map(level => (
+                <line
+                  key={level}
+                  x1={PAD.l} y1={yPos(level)} x2={SVG_W - PAD.r} y2={yPos(level)}
+                  stroke="rgba(212,175,55,0.06)" strokeWidth="1" strokeDasharray="4 6"
+                />
+              ))}
+
+              {/* Fill area */}
+              {fillD && <path d={fillD} fill="url(#pyc-fill)" />}
+
+              {/* Line */}
+              {pathD && (
+                <path
+                  d={pathD}
+                  fill="none"
+                  stroke="#c8a84b"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  filter="url(#pyc-glow)"
+                />
+              )}
+
+              {/* Current year vertical line */}
+              {currentYearIdx >= 0 && (
+                <line
+                  x1={xPos(currentYearIdx)} y1={PAD.t - 10}
+                  x2={xPos(currentYearIdx)} y2={SVG_H - PAD.b + 10}
+                  stroke="rgba(212,175,55,0.4)" strokeWidth="1.5" strokeDasharray="5 4"
+                />
+              )}
+
+              {/* Data points + labels */}
+              {visibleData.map((d, i) => {
+                const x = xPos(i);
+                const y = yPos(d.power);
+                const isNow = d.year === currentYear;
+                const isSel = selectedYear?.year === d.year;
+                const col = PYN_COLOUR[d.pyn] || '#c8a84b';
+                const theme = PYN_THEME[d.pyn];
+
+                return (
+                  <g key={d.year} onClick={() => handleDotClick(d)} style={{ cursor: 'pointer' }}>
+                    {/* Glow ring for current/selected */}
+                    {(isNow || isSel) && (
+                      <circle cx={x} cy={y} r={isNow ? 18 : 15} fill="none" stroke={col} strokeWidth="1" strokeOpacity={0.3} />
+                    )}
+
+                    {/* Dot */}
+                    <circle
+                      cx={x} cy={y}
+                      r={isNow ? 10 : isSel ? 9 : 6.5}
+                      fill={isNow ? col : isSel ? col : 'rgba(9,16,30,0.9)'}
+                      stroke={col}
+                      strokeWidth={isNow ? 0 : 2.5}
+                      filter={isNow || isSel ? 'url(#dot-glow)' : undefined}
+                    />
+
+                    {/* PYN label above dot */}
+                    <text
+                      x={x} y={y - (isNow ? 16 : 14)}
+                      textAnchor="middle"
+                      fontSize={isNow ? 13 : 11}
+                      fontWeight="bold"
+                      fontFamily="Cinzel, serif"
+                      fill={col}
+                      opacity={isNow ? 1 : 0.75}
+                    >
+                      {d.pyn}
+                    </text>
+
+                    {/* Peak/trough label */}
+                    {theme.peak && (
+                      <text x={x} y={y - 28} textAnchor="middle" fontSize={8} fontFamily="serif" fill="rgba(212,175,55,0.55)" letterSpacing="0.05em">▲ PEAK</text>
+                    )}
+                    {theme.trough && (
+                      <text x={x} y={y + 22} textAnchor="middle" fontSize={8} fontFamily="serif" fill="rgba(167,139,250,0.45)" letterSpacing="0.05em">▼ REST</text>
+                    )}
+
+                    {/* Year label below */}
+                    <text
+                      x={x} y={SVG_H - PAD.b + 18}
+                      textAnchor="middle"
+                      fontSize={isNow ? 11 : 9.5}
+                      fontFamily="Cinzel, serif"
+                      fontWeight={isNow ? 'bold' : 'normal'}
+                      fill={isNow ? '#fceabb' : 'rgba(180,160,100,0.55)'}
+                    >
+                      {d.year}
+                    </text>
+
+                    {/* "NOW" badge */}
+                    {isNow && (
+                      <text x={x} y={SVG_H - PAD.b + 32} textAnchor="middle" fontSize={7.5} fontFamily="Cinzel, serif" fontWeight="bold" fill="rgba(212,175,55,0.6)" letterSpacing="0.15em">NOW</text>
+                    )}
+
+                    {/* Keyword below year */}
+                    <text
+                      x={x} y={SVG_H - PAD.b + (isNow ? 44 : 30)}
+                      textAnchor="middle"
+                      fontSize={7}
+                      fontFamily="sans-serif"
+                      fill={isSel ? col : 'rgba(180,160,200,0.35)'}
+                    >
+                      {theme.keyword}
+                    </text>
+
+                    {/* Compound badge */}
+                    {d.compound && (
+                      <g>
+                        <circle cx={x + (isNow ? 10 : 7)} cy={y - (isNow ? 10 : 7)} r={isNow ? 8 : 6.5} fill="rgba(9,16,30,0.95)" stroke={d.compoundIsKarmicDebt ? '#ef4444' : d.compoundIsMasterNumber ? '#fceabb' : 'rgba(167,139,250,0.5)'} strokeWidth="1.2" />
+                        <text x={x + (isNow ? 10 : 7)} y={y - (isNow ? 7 : 4)} textAnchor="middle" fontSize={isNow ? 7 : 6} fontFamily="Cinzel, serif" fontWeight="bold" fill={d.compoundIsKarmicDebt ? '#ef4444' : d.compoundIsMasterNumber ? '#fceabb' : '#a78bfa'}>
+                          {d.compound}
+                        </text>
+                      </g>
+                    )}
+                  </g>
+                );
+              })}
+
+              {/* Drag hint arrows */}
+              <text x={18} y={SVG_H / 2} textAnchor="middle" fontSize={18} fill="rgba(212,175,55,0.12)">‹</text>
+              <text x={SVG_W - 18} y={SVG_H / 2} textAnchor="middle" fontSize={18} fill="rgba(212,175,55,0.12)">›</text>
+            </svg>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Selected Year Card */}
+      <AnimatePresence>
+        {selectedYear && (
+          <motion.div
+            key={selectedYear.year}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.3 }}
+            style={{
+              marginTop: '1rem',
+              padding: '1.1rem',
+              borderRadius: '0.875rem',
+              border: `1px solid ${PYN_COLOUR[selectedYear.pyn]}44`,
+              background: 'rgba(12,4,35,0.92)',
+              boxShadow: `0 0 24px ${PYN_COLOUR[selectedYear.pyn]}18`,
+            }}
+          >
+            {/* Header */}
+            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                  <span style={{ fontFamily: "'Cinzel',serif", fontSize: '1.5rem', fontWeight: 700, color: PYN_COLOUR[selectedYear.pyn] }}>
+                    {selectedYear.year}
+                  </span>
+                  <span style={{ fontFamily: "'Cinzel',serif", fontSize: '0.75rem', color: 'rgba(212,175,55,0.6)', letterSpacing: '0.12em' }}>
+                    PY {selectedYear.pyn}
+                  </span>
+                  {selectedYear.year === currentYear && (
+                    <span style={{ fontSize: '0.55rem', fontFamily: "'Cinzel',serif", letterSpacing: '0.18em', padding: '0.15rem 0.45rem', borderRadius: '0.3rem', background: 'rgba(212,175,55,0.12)', color: '#fceabb', border: '1px solid rgba(212,175,55,0.3)' }}>
+                      YOU ARE HERE
+                    </span>
+                  )}
+                </div>
+                <div style={{ fontSize: '0.65rem', color: 'rgba(200,180,240,0.6)', marginTop: '0.2rem' }}>
+                  {PYN_THEME[selectedYear.pyn]?.keyword} · Power {selectedYear.power}/10
+                </div>
+              </div>
+              {selectedYear.compound && (
+                <div style={{ textAlign: 'center' }}>
+                  <div style={{ fontFamily: "'Cinzel',serif", fontSize: '1.1rem', fontWeight: 700, color: selectedYear.compoundIsKarmicDebt ? '#ef4444' : selectedYear.compoundIsMasterNumber ? '#fceabb' : '#a78bfa' }}>
+                    {selectedYear.compound}
+                  </div>
+                  <div style={{ fontSize: '0.52rem', color: 'rgba(200,180,240,0.45)', letterSpacing: '0.12em' }}>COMPOUND</div>
+                  {selectedYear.compoundName && (
+                    <div style={{ fontSize: '0.55rem', color: 'rgba(212,175,55,0.55)', marginTop: '0.1rem' }}>{selectedYear.compoundName}</div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Power bar */}
+            <div style={{ height: 3, background: 'rgba(255,255,255,0.06)', borderRadius: 2, marginBottom: '0.85rem', overflow: 'hidden' }}>
+              <motion.div
+                initial={{ width: 0 }}
+                animate={{ width: `${(selectedYear.power / 10) * 100}%` }}
+                transition={{ duration: 0.6, ease: 'easeOut' }}
+                style={{ height: '100%', background: `linear-gradient(90deg, ${PYN_COLOUR[selectedYear.pyn]}, rgba(212,175,55,0.6))`, borderRadius: 2 }}
+              />
+            </div>
+
+            {/* Meaning text */}
+            <div style={{ fontSize: '0.72rem', lineHeight: 1.65, color: 'rgba(220,205,255,0.75)', whiteSpace: 'pre-line' }}>
+              {selectedYear.meaning}
+            </div>
+
+            {/* Compound info */}
+            {selectedYear.compoundEssence && (
+              <div style={{ marginTop: '0.85rem', padding: '0.65rem 0.85rem', borderRadius: '0.6rem', background: 'rgba(167,139,250,0.07)', borderLeft: `3px solid ${selectedYear.compoundIsKarmicDebt ? '#ef4444' : selectedYear.compoundIsMasterNumber ? '#fceabb' : '#a78bfa'}40` }}>
+                <div style={{ fontSize: '0.6rem', fontFamily: "'Cinzel',serif", letterSpacing: '0.16em', color: 'rgba(212,175,55,0.55)', textTransform: 'uppercase', marginBottom: '0.3rem' }}>
+                  Compound {selectedYear.compound} — {selectedYear.compoundName}
+                </div>
+                <div style={{ fontSize: '0.68rem', color: 'rgba(220,205,255,0.65)', lineHeight: 1.6 }}>
+                  {selectedYear.compoundEssence}
+                </div>
+              </div>
+            )}
+
+            {/* Close hint */}
+            <button
+              onClick={() => { setSelectedYear(null); onYearSelect(null); }}
+              style={{ marginTop: '0.85rem', fontSize: '0.58rem', fontFamily: "'Cinzel',serif", letterSpacing: '0.14em', color: 'rgba(200,180,240,0.4)', background: 'none', border: 'none', cursor: 'pointer', textTransform: 'uppercase', padding: 0 }}
+            >
+              ✕ Close
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Footer hint */}
+      <p style={{ textAlign: 'center', fontSize: '0.55rem', fontFamily: "'Cinzel',serif", letterSpacing: '0.18em', color: 'rgba(200,168,75,0.35)', textTransform: 'uppercase', marginTop: '0.75rem' }}>
+        Drag ← → to explore · Tap any point for full reading
       </p>
     </div>
   );
