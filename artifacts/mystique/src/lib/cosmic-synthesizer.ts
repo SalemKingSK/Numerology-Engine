@@ -2,16 +2,15 @@
  * @fileoverview MYSTIQUE COMPASS — Cosmic Synthesis Engine
  *
  * A fully deterministic profile synthesizer. No external API calls.
- * Reads every available data field and composes a 5-paragraph
+ * Reads every available data field and composes a 4-paragraph
  * narrative character profile using phrase banks keyed to each
  * number, sign, element, and timing combination.
  *
- * Output: five semantically distinct paragraphs:
+ * Output: four semantically distinct paragraphs:
  *   P1 — Core Essence (who this person is at soul level)
  *   P2 — Shadow & Wounds (karmic patterns, absences, challenges)
  *   P3 — Gifts & Peak Power (purpose, strengths, life arc)
  *   P4 — This Year & Directive (timing, forecast, action)
- *   P5 — Relationships & Career (relational dynamics, vocational alignment)
  */
 
 import type { AstroInsightOutput, NumerologyData } from '@/components/profile-generator/types';
@@ -214,32 +213,6 @@ const COMPOUND_PHRASE: Record<number, string> = {
   22: 'the Compound 22 cautions against the specific spiritual laziness of assuming the world will arrange itself favourably without deliberate co-creation — the gift here is the cultivation of active, empowered manifestation',
 };
 
-// ─── P5 PHRASE BANKS ──────────────────────────────────────────────────────────
-
-const CAREER_DOMAIN: Record<number, string> = {
-  1: 'entrepreneurship, executive leadership, and pioneering ventures — any domain where the task is to originate something that would not otherwise exist without their specific initiative',
-  2: 'counselling, mediation, healing, and collaborative support roles — domains where the rare capacity to hold two opposing realities simultaneously creates irreplaceable value',
-  3: 'writing, speaking, teaching, performance, and creative industries — the transmission of insight and beauty in forms that others will carry for years after the encounter',
-  4: 'engineering, architecture, finance, project management, and systems design — the patient conversion of abstract vision into concrete structures that outlast the moment of their creation',
-  5: 'media, consulting, sales, technology, and cross-domain advisory roles — environments that reward adaptability and the ability to translate between worlds that rarely communicate',
-  6: 'healthcare, interior design, education, community leadership, and creative service — domains that fuse practical care with the cultivation of beauty and belonging',
-  7: 'research, academia, psychology, theology, intelligence analysis, and depth investigation — any domain where the task is to penetrate beyond the surface of accepted understanding',
-  8: 'business ownership, finance, law, property development, and executive administration — domains that reward the organised deployment of material intelligence at scale',
-  9: 'humanitarian work, artistic endeavour, global advisory, and integrative leadership — any domain that calls for the distillation of accumulated experience into service that benefits more than the individual',
-};
-
-const RELATIONSHIP_DYNAMIC: Record<number, string> = {
-  1: 'they need a partner who honours their irreducible need for self-determination — love that feels like genuine alliance rather than management, and whose highest expression is the freedom to fully become who they are',
-  2: 'they need the rare gift of being truly understood before being spoken to — emotional safety is not a preference but a physiological requirement, and the relationship that provides it will receive a devotion that never fully withdraws',
-  3: 'they need creative companionship and the specific freedom to express without self-censorship — the partner who can receive their full creative personality without needing to reduce or contain it is the one who earns lasting loyalty',
-  4: 'they need the bedrock of practical reliability — a relationship built on shared foundations, genuine consistency, and the mutual understanding that structure is love made tangible',
-  5: 'they need a partner who doesn\'t confuse love with containment — the relationship that thrives with them is one that remains genuinely open, curious, and willing to keep meeting them at whatever new edge they have reached',
-  6: 'they give with an expansiveness that can be mistaken for inexhaustibility — the partnership that serves them is one where their care is genuinely received and where they are protected, in return, from the quiet depletion of giving without replenishment',
-  7: 'they need the rarest of partnership qualities: the capacity for companionate solitude — to be genuinely present without requiring constant engagement, and to meet their interior world with curiosity rather than anxiety',
-  8: 'they need a partner of genuine substance — someone capable of engaging with their level of ambition, independence, and scale without being threatened, and who brings their own integrated authority to the partnership',
-  9: 'they need depth, meaning, and a love that transcends the merely domestic — the relationship that holds them is one that participates in something larger than the two people involved, grounded in shared values that extend outward into the world',
-};
-
 const CHINESE_YEAR_RELATION: Record<string, string> = {
   clash: 'this year brings a direct elemental confrontation — the environmental energy actively challenges the native orientation, making proactive adaptation far more effective than defensive resistance',
   harm: 'the current year\'s hidden erosion dynamic requires vigilance in trusted relationships and business partnerships — harm operates through concealed depletion rather than visible confrontation',
@@ -397,20 +370,5 @@ export function buildCosmicProfile(
   const para4 = [p4_opening, p4_month, p4_year_relation, p4_compound, p4_directive]
     .filter(Boolean).join(' ');
 
-  // ── PARAGRAPH 5: RELATIONSHIPS & CAREER ─────────────────────────────────
-
-  const p5_soul = `At the motivational core, ${SOUL_URGE_DRIVE[psycheNum] || 'a deep and specific interior hunger drives the life in ways that biography alone cannot explain'}.`;
-
-  const p5_mask = `To the outer world, ${name} ${PERSONALITY_MASK[psycheNum] || 'projects a distinctive quality that others register before they have been introduced'} — a presentation that can both open doors and obscure the depth operating beneath.`;
-
-  const p5_career = `Their Expression ${destinyNum} indicates that the vocational domain of greatest alignment is ${CAREER_DOMAIN[destinyNum] || 'the domain where their particular constellation of gifts is most fully engaged'}.`;
-
-  const p5_relationship = `In relationship, ${RELATIONSHIP_DYNAMIC[psycheNum] || 'they bring a distinctive quality of presence that sets specific requirements for genuine compatibility'}.`;
-
-  const p5_chinese_wound = `The ${chineseSign} shadow — ${chineseData.wound} — is the specific pattern most likely to surface under relational or professional pressure, and the one whose conscious recognition yields the most disproportionate growth.`;
-
-  const para5 = [p5_soul, p5_mask, p5_career, p5_relationship, p5_chinese_wound]
-    .filter(Boolean).join(' ');
-
-  return [para1, para2, para3, para4, para5].join('\n\n');
+  return [para1, para2, para3, para4].join('\n\n');
 }
