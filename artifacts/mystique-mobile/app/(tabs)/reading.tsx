@@ -18,11 +18,25 @@ import { ReadingCard } from "@/components/ReadingCard";
 import { useProfile } from "@/context/ProfileContext";
 import { useColors } from "@/hooks/useColors";
 import {
+  calculatePinnacles,
   LIFE_PATH_MEANINGS,
   MONTH_NAMES,
   PERSONAL_YEAR_MEANINGS,
   getCurrentYear,
+  type PinnacleStage,
 } from "@/lib/numerology";
+
+const CHALLENGE_BRIEF: Record<number, string> = {
+  0: "No specific defect assigned — the universe offers free will and sovereignty. Without forced friction the risk is self-sabotage or drift; the gift is the power to choose your own mountain.",
+  1: "Self-doubt and excessive dependence on others. The lesson: cultivate true independence, originate your own ideas, and stand firm in your convictions without bullying.",
+  2: "Extreme sensitivity, timidity, and an inability to handle conflict. The lesson: develop emotional resilience while keeping your natural empathy intact.",
+  3: "Repressed self-expression, self-criticism, and scattered energy. The lesson: communicate authentically, finish what you start, and stop comparing yourself to others.",
+  4: "Laziness, disorder, or work-obsession to the exclusion of rest. The lesson: build disciplined routines without becoming rigid, and find dignity in honest effort.",
+  5: "Fear of change, or the opposite — reckless over-indulgence in sensation. The lesson: embrace growth and variety while exercising discernment.",
+  6: "Excessive perfectionism in relationships and domestic life, or the abdication of responsibility. The lesson: love unconditionally while maintaining healthy boundaries.",
+  7: "Isolation, cynicism, and an inability to trust. The lesson: develop genuine faith — in yourself, in others, and in something greater than the rational mind.",
+  8: "Power struggles, materialism, and poor financial judgment. The lesson: exercise authority with compassion and build lasting wealth through ethical means.",
+};
 
 export default function ReadingScreen() {
   const colors = useColors();
@@ -83,6 +97,14 @@ export default function ReadingScreen() {
 
   const lifePathMeaning = LIFE_PATH_MEANINGS[lifePathNumber] ?? "A unique path of discovery and growth.";
   const pyMeaning = PERSONAL_YEAR_MEANINGS[personalYearNumber] ?? "";
+
+  const pinnacleStages = calculatePinnacles(
+    lifePathNumber,
+    birthDay,
+    birthMonth,
+    birthYear,
+    currentYear
+  );
 
   return (
     <ScrollView
@@ -156,13 +178,7 @@ export default function ReadingScreen() {
       </LinearGradient>
 
       {/* Section Divider */}
-      <View style={styles.sectionHeader}>
-        <View style={[styles.sectionLine, { backgroundColor: colors.border }]} />
-        <Text style={[styles.sectionTitle, { color: colors.gold }]}>
-          YOUR READINGS
-        </Text>
-        <View style={[styles.sectionLine, { backgroundColor: colors.border }]} />
-      </View>
+      <SectionDivider label="YOUR READINGS" colors={colors} />
 
       {/* Life Path Card */}
       <ReadingCard
@@ -193,9 +209,84 @@ export default function ReadingScreen() {
           ) : null
         }
       />
+
+      {/* Pinnacles & Challenges */}
+      <SectionDivider label="PINNACLES & CHALLENGES" colors={colors} />
+
+      {pinnacleStages.map((stage) => (
+        <PinnacleStageCard key={stage.stage} stage={stage} colors={colors} />
+      ))}
     </ScrollView>
   );
 }
+
+// ─── Section Divider ──────────────────────────────────────────────────────────
+
+function SectionDivider({ label, colors }: { label: string; colors: ReturnType<typeof useColors> }) {
+  return (
+    <View style={styles.sectionHeader}>
+      <View style={[styles.sectionLine, { backgroundColor: colors.border }]} />
+      <Text style={[styles.sectionTitle, { color: colors.gold }]}>{label}</Text>
+      <View style={[styles.sectionLine, { backgroundColor: colors.border }]} />
+    </View>
+  );
+}
+
+// ─── Pinnacle Stage Card ──────────────────────────────────────────────────────
+
+function PinnacleStageCard({
+  stage,
+  colors,
+}: {
+  stage: PinnacleStage;
+  colors: ReturnType<typeof useColors>;
+}) {
+  const accentColor = stage.active ? colors.gold : colors.primary;
+  const { compound, p, c, rawP, label, ages, active } = stage;
+
+  const pinnacleBody = compound
+    ? [
+        compound.symbolism && `Symbolism: ${compound.symbolism}`,
+        compound.vibrationalEssence && `Vibrational Essence:\n${compound.vibrationalEssence}`,
+        compound.karmicDynamics && `Karmic Dynamics:\n${compound.karmicDynamics}`,
+        compound.manifestationPatterns && `Manifestation Patterns:\n${compound.manifestationPatterns}`,
+      ]
+        .filter(Boolean)
+        .join("\n\n")
+    : "No compound interpretation available for this pinnacle.";
+
+  const challengeBody = CHALLENGE_BRIEF[c] ?? `Challenge ${c} — a unique test of character and resilience.`;
+
+  return (
+    <View style={{ gap: 8 }}>
+      {/* Pinnacle */}
+      <ReadingCard
+        title={
+          rawP >= 10
+            ? `${label} — ${rawP}/${p}${compound ? ` · ${compound.name}` : ""}`
+            : `${label} — ${p}`
+        }
+        subtitle={`Ages ${ages}${active ? " · Active Now" : ""}`}
+        badge={active ? "ACTIVE PINNACLE" : `PINNACLE ${stage.stage}`}
+        badgeColor={active ? colors.gold : undefined}
+        body={pinnacleBody}
+        accentColor={accentColor}
+        defaultExpanded={active}
+      />
+      {/* Challenge */}
+      <ReadingCard
+        title={`Challenge ${stage.stage} — ${c}`}
+        subtitle={`Ages ${ages}`}
+        badge={`CHALLENGE ${stage.stage}`}
+        body={challengeBody}
+        accentColor="#ef4444"
+        defaultExpanded={false}
+      />
+    </View>
+  );
+}
+
+// ─── Compound Section (Personal Year) ─────────────────────────────────────────
 
 function CompoundSection({
   compound,

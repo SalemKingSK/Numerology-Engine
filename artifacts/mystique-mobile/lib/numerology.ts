@@ -154,6 +154,187 @@ const COMPOUND_LIST: CompoundData[] = [
     karmicDynamics: "The 27/9 year often represents the culmination of positive karma accumulated through cycles of creative service. The individual now reaps the harvest through positions of influence and authority.",
     manifestationPatterns: "The 27/9 year produces recognition and reward for intellectual and creative achievement. The individual's ideas gain authority; their creative work commands respect; their leadership is sought after. The command that 27/9 promises is constructive authority exercised for the benefit of those they lead."
   },
+
+  // ── NEW: compounds 28–52 (classical Chaldean) ─────────────────────────────
+  {
+    compound: 28, reduced: 1, name: "The Lamb",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "A person of great promise and possibilities who is likely to see all taken away unless they carefully provide for the future.",
+    vibrationalEssence: "The 28/1 is one of the most contradictory compound numbers in the Chaldean system. Classical description warns explicitly of 'loss through trust in others, opposition and competition in trade, danger of loss through law, and the likelihood of having to begin life's road over and over again.' The 2's cooperative energy attracts significant opportunities while the 8's power creates them — yet repeatedly cycles of loss overturn carefully laid plans.",
+    karmicDynamics: "The 28/1 often brings karmic lessons around trust and discernment. Past-life patterns of placing faith in unworthy allies, of assuming others share one's integrity, of failing to protect one's interests through proper legal safeguards — all create the energetic template.",
+    manifestationPatterns: "Individuals in 28/1 frequently experience 'two steps forward, one step back' progress. Money lent rarely returns; promises made are frequently broken; trust placed is often betrayed. Yet the repeated necessity of beginning again builds resilience, adaptability, and unusual capacity for regeneration."
+  },
+  {
+    compound: 29, reduced: 2, name: "Grace Under Trial",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Uncertainties, treachery, and deception of others; trials, tribulation, and unexpected dangers; unreliable friends; grief and deception caused by members of the opposite sex.",
+    vibrationalEssence: "The 29/2 carries one of the most challenging compound vibrations in the Chaldean system. The 2's receptive partnership energy combines with the 9's completion, producing a period where relationships and collaborations become the primary arena for karmic testing. Cheiro gave grave warning if this comes out in anything concerning future events. The 29 reduces to 11, creating a hidden Master Number beneath the 2's outward receptivity.",
+    karmicDynamics: "The 29/2 brings karmic debts related to relationship patterns from past lives — misuse of trust, betrayal of confidences, abandonment of those who depended on the individual, or excessive gullibility.",
+    manifestationPatterns: "Individuals in 29/2 frequently encounter situations that test their capacity to trust wisely. People who present themselves as friends prove unreliable; partnerships that seem promising dissolve through deception. The hidden 11 Master Number means that the period's trials, properly met, develop intuitive wisdom and spiritual resilience."
+  },
+  {
+    compound: 30, reduced: 3, name: "The Thoughtful Deduction",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Thoughtful deduction, retrospection, and mental superiority over one's fellows.",
+    vibrationalEssence: "The 30/3 introduces a quality of intellectual detachment into the 3's normally social and expressive cycle. Cheiro observed that this number 'seems to belong completely to the mental plane.' Those it represents are likely to put all material things on one side — not because they have to, but because they wish to do so. The 0's mystical amplification channels the 3's creative energy into pure mental activity.",
+    manifestationPatterns: "The 30/3 produces significant mental productivity. The individual's creative energy channels into intellectual rather than social or artistic expression. Cheiro described 30 as 'neither fortunate nor unfortunate, for either depends on the mental outlook of the person it represents.' Clear, constructive thinking produces powerful results; scattered thinking yields indifferent outcomes."
+  },
+  {
+    compound: 31, reduced: 4, name: "The Recluse",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Even more self-contained, lonely, and isolated from his fellows; not a fortunate number from a worldly or material standpoint.",
+    vibrationalEssence: "The 31/4 carries the 30/3's thoughtful, mental energy through the 4's structural filter. Cheiro described 31 as 'very similar to the preceding one [30], except that the person it represents is even more self-contained, lonely, and isolated from his fellows.' Foundation-building becomes a solitary endeavor — achievement comes through one's own effort but progress is slower than with collaborative support.",
+    manifestationPatterns: "The 31/4 produces methodical, systematic progress achieved individually rather than collectively. The individual builds solid foundations through disciplined effort, developing skills and creating structures that are genuinely durable. The period's isolation means progress is slower, but what is built is entirely one's own."
+  },
+  {
+    compound: 32, reduced: 5, name: "The Unexpected Power",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Magical power like the single 5; associated with combinations of people or nations; fortunate if the person holds to their own judgment.",
+    vibrationalEssence: "The 32/5 carries the same fortunate vibration as 23/5 but with the digits reversed, producing success through 'unexpected power' — achievement that arrives through surprising channels, often from one's own creative efforts rather than external patronage. Cheiro described 32 as having 'a magical power like the single 5, or the command numbers 14 and 23.'",
+    manifestationPatterns: "The 32/5 produces sudden successes that seem to emerge from nowhere. The individual's creative efforts gain traction through unexpected channels. The compound number's warning is specific: 'if the person it represents holds to his own judgment and opinions; if not, his plans are likely to become wrecked by the stubbornness and stupidity of others.'"
+  },
+  {
+    compound: 33, reduced: 6, name: "The Master Teacher",
+    isKarmicDebt: false, isMasterNumber: true,
+    symbolism: "Same essential quality as 24/6 with the Master Number's intensified spiritual power and deeper magnetism.",
+    vibrationalEssence: "The 33/6 is a Master Number representing the highest octave of 6's nurturing energy. Where the ordinary 6 cares for family and community, the 33/6 serves humanity with the dedicated commitment of the spiritual master. This is the Master Teacher number, producing a period where nurturing, service-oriented energy achieves its most elevated expression. Even stronger magnetism than 24/6.",
+    manifestationPatterns: "The 33/6 produces opportunities for significant service and teaching. The individual's capacity for care and nurture finds expression through roles that guide, heal, or educate others. Their presence becomes a source of inspiration and transformation for those who encounter them."
+  },
+  {
+    compound: 34, reduced: 7, name: "The Well-Regarded Balance",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Same essence as 25/7, well-regarded and generous with a good work-life balance.",
+    vibrationalEssence: "The 34/7 carries the Wheel of Fortune's karmic momentum with the 3's creative expression and the 4's structural discipline through the 7's introspective filter. Described as 'well-regarded and generous, with a good work-life balance.' Introspective development is balanced with creative productivity and systematic effort.",
+    manifestationPatterns: "The 34/7 produces harmonious integration of inner and outer life. The individual's analytical and spiritual pursuits proceed alongside creative and professional endeavors, with each dimension supporting the others. The period's introspection yields insights that enhance practical performance."
+  },
+  {
+    compound: 35, reduced: 8, name: "The Same Disastrous Warning",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Same essence as 26/8; strong inner needs to fill and will move mountains to do it.",
+    vibrationalEssence: "The 35/8 carries the same fundamental warning as 26/8. The Chaldean source explicitly states that 35 'has the same meaning as the number 26' — the dangerous alliance warning applies with equal force. The 3's creative expression and 5's dynamic change modify the pattern toward creative and professional alliances.",
+    manifestationPatterns: "The 35/8 produces the same partnership dangers as 26/8, with additional emphasis on creative and professional alliances. The individual's drive for material success may lead them to accept partnerships in creative ventures that appear promising but prove problematic. Extreme caution in partnership is essential."
+  },
+  {
+    compound: 36, reduced: 9, name: "The Creatively Influential",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Same essence as 27/9, creatively influential; puts effort into success; finds the easy way to rise.",
+    vibrationalEssence: "The 36/9 carries the 27/9's scepter energy with the 3's creative expression and the 6's nurturing responsibility. Described as 'creatively influential, puts a lot of effort into being a success, niche is finding the easy way to rise to the top.' The completion theme operates through the fruition of creative projects.",
+    manifestationPatterns: "The 36/9 produces creative achievement that gains authoritative recognition. The individual's artistic, communicative, or expressive efforts are acknowledged by those in positions to grant influence and opportunity. Previous creative cycles come to fruition."
+  },
+  {
+    compound: 37, reduced: 1, name: "The Royal Star of Taurus",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "The 8-pointed Star of Venus; a symbol of peace, love, and fortunate partnerships.",
+    vibrationalEssence: "The 37/1 carries a distinctly social and relational quality. Cheiro described 37 as 'a number of good and fortunate friendships in love, and in combinations connected with the opposite sex. It is also good for partnerships of all kinds.' The 3's creative expression combines with the 7's spiritual depth, producing an energy that attracts genuinely supportive connections.",
+    karmicDynamics: "The 37/1 often resolves karmic patterns around isolation and self-sufficiency taken to excess. The Royal Star of Taurus symbolism suggests that the period's partnerships carry a quality of divine blessing — connections that feel fated, encounters that transform the trajectory of the individual's life.",
+    manifestationPatterns: "This compound produces 'partnership magic' — the phenomenon where the right person appears at precisely the moment their contribution becomes essential. Business partnerships formed during 37/1 tend to be mutually beneficial and enduring. Romantic connections carry unusual depth and transformative potential."
+  },
+  {
+    compound: 38, reduced: 2, name: "The Unexpected Power",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Same essence as 29/2, with the 3's creative expression and 8's material power modifying the trial pattern.",
+    vibrationalEssence: "The 38/2 reduces to 11, carrying the same Master Number foundation as 29/2 but with distinctly different surface characteristics. The 3's creative, expressive energy combines with the 8's material authority, producing a period where trials and deceptions manifest primarily in professional and creative arenas rather than purely emotional ones.",
+    manifestationPatterns: "The 38/2 produces challenges in creative and professional partnerships. The individual's ideas and work attract interest from others, but not all who express enthusiasm prove trustworthy. Business arrangements require unusually careful scrutiny; creative partnerships demand clear agreements about ownership and credit."
+  },
+  {
+    compound: 39, reduced: 3, name: "The Creative Multiplicity",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Same essence as 30/3, keeping many projects going so that life works out.",
+    vibrationalEssence: "The 39/3 reduces to 12, then to 3, carrying the thoughtful deduction energy of 30/3 with the 9's completion and the 3's creative expression intensified. This compound produces a period of creative abundance and multiple projects, where the individual's expressive energy extends in many directions simultaneously.",
+    manifestationPatterns: "The 39/3 produces a busy creative life with many projects in various stages of development. The individual may write, teach, perform, and organize simultaneously. The challenge lies in completion; the 9's influence brings many initiatives to fruition, but multiplicity requires disciplined focus."
+  },
+  {
+    compound: 40, reduced: 4, name: "The Higher Recluse",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Same essence as 31/4, charming their way into prominent positions and flexing rules.",
+    vibrationalEssence: "The 40/4 carries the 40's energy through the structural 4, amplified by the 0's mystical potential. Where 31 produced isolation through self-containment, 40 produces prominence through disciplined charm. The individual's systematic approach to foundation-building attracts the attention of those who value reliability and thoroughness.",
+    manifestationPatterns: "The 40/4 produces solid professional advancement through demonstrated competence. The individual's systematic approach attracts recognition; promotions, expanded responsibilities, and positions of trust characterize this cycle. Achievements are solid, visible, and built with thoroughness that produces lasting results."
+  },
+  {
+    compound: 41, reduced: 5, name: "The Verbal Leader",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Same essence as 32/5, leadership that comes easily; at home in verbal debate; drawn to technical disciplines.",
+    vibrationalEssence: "The 41/5 carries the 32/5's unexpected power energy with the 4's structural discipline and the 1's initiating force. This compound produces a period where dynamic change operates through leadership, technical expertise, and verbal mastery. Leadership positions emerge through demonstrated expertise.",
+    manifestationPatterns: "The 41/5 produces advancement through technical skill and verbal facility. The individual's capacity for clear communication, structured argument, and methodical presentation opens doors to new opportunities. The period's changes bring the individual into roles where their systematic approach is precisely what is needed."
+  },
+  {
+    compound: 42, reduced: 6, name: "The Steady Foundation",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Same essence as 24/6, steady and assured; slow and steady.",
+    vibrationalEssence: "The 42/6 carries the 24/6's magnetic attraction energy with the 4's structural discipline emphasized. Nurturing and service are expressed through methodical, systematic effort rather than spontaneous charm. This compound produces solid, enduring relationships built through patient effort.",
+    manifestationPatterns: "The 42/6 produces solid, enduring relationships built through patient effort. The individual's care for others is demonstrated through daily actions rather than occasional grand displays. Partnerships are characterized by mutual reliability and shared commitment to practical responsibilities. Results accumulate slowly but prove durable."
+  },
+  {
+    compound: 43, reduced: 7, name: "The Point of Reaper",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Revolution, upheaval, strife, failure, and prevention; the Point of Reaper — destruction and annihilation.",
+    vibrationalEssence: "The 43/7 carries one of the most severe compound vibrations in the Chaldean system. Sepharial described 43 as 'the Point of Reaper — Destruction; abortive enterprises; things brought to nothing; annihilation.' The 4's structure combines with the 3's creativity, producing a period where analytical and spiritual efforts encounter forces of dissolution that overturn established patterns.",
+    manifestationPatterns: "The 43/7 produces experiences of fundamental disruption. Plans and projects may fail completely; spiritual practices may prove ineffective; analytical frameworks may reveal fatal inconsistencies. Yet the Point of Reaper is also cleansing: it removes what is false, hollow, or unsustainable, creating the emptiness from which genuine understanding can emerge."
+  },
+  {
+    compound: 44, reduced: 8, name: "The Master Business Number",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Same essence as 26/8; master number that knows the ins and outs of business but does not know when to stop.",
+    vibrationalEssence: "The 44/8 introduces a Power Number into the 8's material cycle. The double 4 intensifies the structural discipline, methodical effort, and systematic organization of the 4. World numerology sources describe 44 as 'a master number that knows the ins and outs of business but does not know when to stop.' The 26/8's dangerous alliance warning remains operative beneath the intensified force.",
+    manifestationPatterns: "The 44/8 produces deep understanding of business dynamics and exceptional capacity for material achievement. The individual's systematic approach yields insights and strategies that elude less disciplined competitors. However, the warning about not knowing 'when to stop' is significant; the period's intensity may lead to overwork or neglect of relationships."
+  },
+  {
+    compound: 45, reduced: 9, name: "The Ambitious Business Success",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Same essence as 27/9, ambition and success in business.",
+    vibrationalEssence: "The 45/9 carries the 27/9's scepter energy with the 4's structural discipline and the 5's dynamic change. This compound produces a period where completion and authority are achieved through systematic business achievement and adaptive professional development. The individual's methodical approach to career development yields advancement to leadership roles.",
+    manifestationPatterns: "The 45/9 produces business and professional success that culminates in positions of authority. The period's completion theme operates through the achievement of professional goals that have been pursued through disciplined effort. Leadership emerges naturally from demonstrated competence and ethical conduct."
+  },
+  {
+    compound: 46, reduced: 1, name: "The Magnetic Foundation",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Same essence as 37/1 — the Royal Star of Taurus operating through a higher octave of partnership energy.",
+    vibrationalEssence: "The 46/1 carries the same fundamental vibration as 37/1, with the 4's structural discipline and the 6's nurturing responsibility added to the partnership-oriented energy. Partnerships formed during 46/1 tend to be characterized by clear agreements, defined responsibilities, and structured approaches to shared goals. The 6's influence introduces care, service, and relational commitment.",
+    manifestationPatterns: "The 46/1 produces partnerships that are both fortunate and durable. The individual attracts allies who bring stability — people who commit, who follow through, who invest in long-term success of shared endeavors. Professional collaborations benefit from clear structure and mutual accountability."
+  },
+  {
+    compound: 47, reduced: 2, name: "The Analytical Perception",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Same essence as 29/2, with the 4's structured analysis and 7's spiritual depth modifying the trial pattern.",
+    vibrationalEssence: "The 47/2 reduces to 11, carrying the Master Number foundation with the 4's methodical discipline and the 7's analytical introspection. Relationship challenges are met through intellectual rigor and spiritual investigation. The period's trials become puzzles to be solved, opportunities for deepening understanding rather than merely enduring suffering.",
+    manifestationPatterns: "The 47/2 produces relationship challenges that yield to analytical investigation. The individual who applies careful attention to partnership dynamics, who studies the patterns in their relational experiences, emerges with significantly developed capacity for wise relationship. The period's trials become the raw material for expertise in human dynamics."
+  },
+  {
+    compound: 48, reduced: 3, name: "The Frictioned Visionary",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Same essence as 39/3 and 30/3, visionary but with efforts brought down by friction from all sides.",
+    vibrationalEssence: "The 48/3 reduces to 12, then to 3, carrying the 30/3 energy with the 4's structural discipline and the 8's material power. This compound produces a period of significant creative vision coupled with practical challenges that obstruct the vision's realization. The compound's reduction through 12 introduces the Sacrifice vibration, meaning creative efforts encounter resistance and friction.",
+    manifestationPatterns: "The 48/3 produces ambitious creative projects that encounter practical obstacles. The individual's vision is clear and implementation capacity is strong, but external circumstances — bureaucratic delays, financial constraints, opposition from established interests — create friction that slows progress. Persistence in the face of resistance is the key lesson."
+  },
+  {
+    compound: 49, reduced: 4, name: "The Humanitarian Builder",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Same essence as 31/4, the practical humanitarian who is uncomfortable with travel and dislikes changes.",
+    vibrationalEssence: "The 49/4 reduces to 13, then to 4, carrying the karmic rebirth energy of 13/4 through a higher octave. The 4's structural discipline combines with the 9's completion and humanitarian breadth, producing a period where foundation-building serves collective welfare rather than merely individual security.",
+    manifestationPatterns: "The 49/4 produces practical achievements with humanitarian impact. The individual's systematic efforts create structures that serve collective needs — community organizations, educational programs, social services, or infrastructure that benefits broad populations. The period's foundation-building carries a quality of legacy."
+  },
+  {
+    compound: 50, reduced: 5, name: "The Debater at Home",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Same essence as 32/5, at home in verbal debate; drawn to technical disciplines.",
+    vibrationalEssence: "The 50/5 carries the 5's dynamic energy amplified by the 0's mystical potential, producing a period of intensified change and movement where the individual's adaptability operates at peak capacity.",
+    manifestationPatterns: "The 50/5 produces abundant opportunities for movement, travel, and new experience. The individual's adaptability is the period's greatest asset; they can enter unfamiliar situations and rapidly orient themselves, finding advantage where others see only confusion. Rigidity or resistance to change produces the only significant difficulties."
+  },
+  {
+    compound: 51, reduced: 6, name: "The Warrior's Sacrifice",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "The nature of the warrior; sudden advancement; favorable for military or naval life and leaders; threatens enemies, danger, and the likelihood of assassination.",
+    vibrationalEssence: "The 51/6 carries one of the most powerful and paradoxical compound vibrations. Cheiro described 51 as representing 'the nature of the warrior; it promises sudden advancement in whatever one undertakes.' The period's service takes the form of protection, defense, and leadership in challenging circumstances. The warrior energy is protective rather than aggressive.",
+    karmicDynamics: "The 51/6 often brings karmic patterns related to past-life military or protective service. The individual who defended their community, who led others through danger — now encounters circumstances that activate these established patterns.",
+    manifestationPatterns: "The 51/6 produces situations that require courage, decisiveness, and protective leadership. Others depend on the individual's strength and judgment; circumstances demand confrontation with opposition or danger. Advancement comes through demonstrated bravery. The warning is explicit: 'it threatens enemies, danger, and the likelihood of assassination' — the warrior's path attracts those who oppose what one defends."
+  },
+  {
+    compound: 52, reduced: 7, name: "The Same Revolutionary Force",
+    isKarmicDebt: false, isMasterNumber: false,
+    symbolism: "Same essence as 43/7, caring and charitable people who want to bring emotional peace to others.",
+    vibrationalEssence: "The 52/7 carries the same fundamental energy as 43/7 but with the digits reversed, producing a period where the 43/7's revolutionary force operates through emotional and relational channels. The Chaldean source describes 52 as having the same meaning as 43, but those under its influence are 'caring and charitable people who want to bring emotional peace to others.'",
+    manifestationPatterns: "The 52/7 produces deep emotional insights that can be applied to healing others. The individual's own experiences of upheaval and transformation become the foundation for compassionate understanding of others' struggles. The period's destructiveness, properly processed, becomes the basis for wisdom that serves collective emotional healing."
+  },
 ];
 
 export const COMPOUNDS: Record<number, CompoundData> = Object.fromEntries(
@@ -215,6 +396,78 @@ We commence by analysing this year first, because it is both the end of the old 
 
 ESOTERIC MEANING: THE GREAT EMPTYING. Often feared as "endings," this is actually a Womb-like State. You are "burning the fields" so the soil can rest. The deeper work is radical detachment — clearing the space so that the Year 1 version of you has a place to land.`,
 };
+
+// ─── Compound lookup ─────────────────────────────────────────────────────────
+
+function digitSumRaw(n: number): number {
+  return String(Math.abs(n)).split('').reduce((a, d) => a + Number(d), 0);
+}
+
+export function lookupCompound(rawSum: number): CompoundData | null {
+  if (rawSum < 10) return null;
+  let n = rawSum;
+  while (n > 99) n = digitSumRaw(n);
+  if (COMPOUNDS[n]) return COMPOUNDS[n];
+  if (n > 52) {
+    const ds = digitSumRaw(n);
+    if (ds >= 10 && COMPOUNDS[ds]) return COMPOUNDS[ds];
+    return null;
+  }
+  return null;
+}
+
+// ─── Pinnacles & Challenges ──────────────────────────────────────────────────
+
+export interface PinnacleStage {
+  stage: number;
+  label: string;
+  ages: string;
+  p: number;           // final reduced pinnacle number
+  c: number;           // final reduced challenge number
+  rawP: number;        // pre-reduction compound sum for pinnacle
+  compound: CompoundData | null;
+  active: boolean;
+}
+
+function yearDigitSum(yr: number): number {
+  return reduceDigits(digitSumRaw(yr));
+}
+
+export function calculatePinnacles(
+  lifePath: number,
+  birthDay: number,
+  birthMonth: number,
+  birthYear: number,
+  currentYear: number = new Date().getFullYear()
+): PinnacleStage[] {
+  const firstEnd = 36 - lifePath;
+  const dRed = reduceDigits(birthDay);
+  const mRed = reduceDigits(birthMonth);
+  const yRed = yearDigitSum(birthYear);
+
+  const rawP1 = dRed + mRed;
+  const rawP2 = dRed + yRed;
+  const p1 = reduceDigits(rawP1);
+  const p2 = reduceDigits(rawP2);
+  const rawP3 = p1 + p2;
+  const rawP4 = mRed + yRed;
+  const p3 = reduceDigits(rawP3);
+  const p4 = reduceDigits(rawP4);
+
+  const c1 = Math.abs(dRed - mRed);
+  const c2 = Math.abs(dRed - yRed);
+  const c3 = Math.abs(c1 - c2);
+  const c4 = Math.abs(mRed - yRed);
+
+  const age = currentYear - birthYear;
+  return [
+    { stage: 1, label: "First Pinnacle",  ages: `0–${firstEnd}`,                 p: p1, c: c1, rawP: rawP1, compound: lookupCompound(rawP1), active: age < firstEnd },
+    { stage: 2, label: "Second Pinnacle", ages: `${firstEnd}–${firstEnd + 9}`,   p: p2, c: c2, rawP: rawP2, compound: lookupCompound(rawP2), active: age >= firstEnd && age < firstEnd + 9 },
+    { stage: 3, label: "Third Pinnacle",  ages: `${firstEnd+9}–${firstEnd + 18}`, p: p3, c: c3, rawP: rawP3, compound: lookupCompound(rawP3), active: age >= firstEnd + 9 && age < firstEnd + 18 },
+    { stage: 4, label: "Fourth Pinnacle", ages: `${firstEnd + 18}+`,              p: p4, c: c4, rawP: rawP4, compound: lookupCompound(rawP4), active: age >= firstEnd + 18 },
+  ];
+}
+
 
 export const LIFE_PATH_MEANINGS: Record<number, string> = {
   1: "The Leader & Pioneer. You are here to develop original thinking, courage, and independence. Your life's purpose involves forging new paths that others can follow. You possess a natural authority that, when wielded with integrity, inspires loyalty and admiration.",
