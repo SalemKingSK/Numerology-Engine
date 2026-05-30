@@ -27,6 +27,14 @@ function reduceNum(n: number): number {
   return val;
 }
 
+/** Strict single-digit reduction — never preserves master numbers.
+ *  Used for challenge components so |diff| is always 0-9. */
+function reduceStrict(n: number): number {
+  let val = Math.abs(n);
+  while (val > 9) val = String(val).split("").reduce((a, d) => a + +d, 0);
+  return val;
+}
+
 /** One-pass digit sum — sums individual digits exactly once, no further reduction.
  *  e.g. 1970 → 17  (held at 17, never collapsed to 8)
  *       15   → 6   (single-pass, same as full reduce for two-digit numbers)
@@ -89,10 +97,11 @@ function calcStages(lp: number, d: number, m: number, y: number): Stage[] {
   const p3 = reduceNum(rawP3);
   const p4 = reduceNum(rawP4);
 
-  // Challenges use the fully-reduced components
-  const dR = reduceNum(D_total);
-  const mR = reduceNum(M_total);
-  const yR = reduceNum(Y_total);
+  // Challenges use strict single-digit reduction — master numbers (11,22,33)
+  // are NOT preserved here, so absolute differences always stay 0–9.
+  const dR = reduceStrict(D_total);
+  const mR = reduceStrict(M_total);
+  const yR = reduceStrict(Y_total);
   const c1 = Math.abs(dR - mR);
   const c2 = Math.abs(dR - yR);
   const c3 = Math.abs(c1 - c2);
