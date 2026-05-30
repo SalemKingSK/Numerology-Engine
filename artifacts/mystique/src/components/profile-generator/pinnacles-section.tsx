@@ -27,8 +27,12 @@ function reduceNum(n: number): number {
   return val;
 }
 
-function yearDigitSum(yr: number): number {
-  return reduceNum(String(yr).split("").reduce((a, c) => a + +c, 0));
+/** One-pass digit sum — sums individual digits exactly once, no further reduction.
+ *  e.g. 1970 → 17  (held at 17, never collapsed to 8)
+ *       15   → 6   (single-pass, same as full reduce for two-digit numbers)
+ */
+function digitSumOnce(n: number): number {
+  return String(Math.abs(n)).split("").reduce((a, c) => a + +c, 0);
 }
 
 function adaptForPinnacle(text: string): string {
@@ -63,23 +67,34 @@ interface Stage {
 
 function calcStages(lp: number, d: number, m: number, y: number): Stage[] {
   const firstEnd = 36 - lp;
-  const dRed = reduceNum(d);
-  const mRed = reduceNum(m);
-  const yRed = yearDigitSum(y);
 
-  const rawP1 = dRed + mRed;
-  const rawP2 = dRed + yRed;
+  // Pure digit-by-digit component totals — one pass only, never over-reduced.
+  // e.g. year 1970 → 1+9+7+0 = 17  (kept as 17, not collapsed to 8)
+  //      day  15   → 1+5     =  6
+  const M_total = digitSumOnce(m);
+  const D_total = digitSumOnce(d);
+  const Y_total = digitSumOnce(y);
+
+  // Raw compound pinnacle sums — components added as-is, no pre-reduction
+  const rawP1 = M_total + D_total;
+  const rawP2 = D_total + Y_total;
+  const rawP3 = rawP1 + rawP2;   // ← raw sums combined, NOT reduced P1+P2
+  const rawP4 = M_total + Y_total;
+
+  // Final master-number-aware single-digit values for description lookup
   const p1 = reduceNum(rawP1);
   const p2 = reduceNum(rawP2);
-  const rawP3 = p1 + p2;
-  const rawP4 = mRed + yRed;
   const p3 = reduceNum(rawP3);
   const p4 = reduceNum(rawP4);
 
-  const c1 = Math.abs(dRed - mRed);
-  const c2 = Math.abs(dRed - yRed);
+  // Challenges use the fully-reduced components
+  const dR = reduceNum(D_total);
+  const mR = reduceNum(M_total);
+  const yR = reduceNum(Y_total);
+  const c1 = Math.abs(dR - mR);
+  const c2 = Math.abs(dR - yR);
   const c3 = Math.abs(c1 - c2);
-  const c4 = Math.abs(mRed - yRed);
+  const c4 = Math.abs(mR - yR);
 
   const age = new Date().getFullYear() - y;
   return [
