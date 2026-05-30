@@ -78,7 +78,9 @@ function calcStages(lp: number, d: number, m: number, y: number): Stage[] {
   // Raw compound pinnacle sums — components added as-is, no pre-reduction
   const rawP1 = M_total + D_total;
   const rawP2 = D_total + Y_total;
-  const rawP3 = rawP1 + rawP2;   // ← raw sums combined, NOT reduced P1+P2
+  // P3: sum the individual digits of P1_raw and P2_raw one at a time
+  // e.g. P1=17, P2=30 → 1+7+3+0 = 11  (not 17+30=47)
+  const rawP3 = digitSumOnce(rawP1) + digitSumOnce(rawP2);
   const rawP4 = M_total + Y_total;
 
   // Final master-number-aware single-digit values for description lookup
@@ -179,7 +181,7 @@ export function PinnaclesSection({
                         fontWeight: 700,
                         lineHeight: 1.1,
                       }}>
-                        {s.rawP >= 10 ? `${s.rawP}/${s.p}` : s.p}
+                        {s.rawP === s.p ? s.p : s.rawP >= 10 ? `${s.rawP}/${s.p}` : s.p}
                       </span>
                       {compound && (
                         <span style={{ fontSize: "0.7rem", color: "rgba(210,195,250,0.7)", fontStyle: "italic" }}>
