@@ -441,23 +441,25 @@ export function calculatePinnacles(
   currentYear: number = new Date().getFullYear()
 ): PinnacleStage[] {
   const firstEnd = 36 - lifePath;
-  const dRed = reduceDigits(birthDay);
-  const mRed = reduceDigits(birthMonth);
-  const yRed = yearDigitSum(birthYear);
+  // Pure Digit Totals approach (preserving compound vibrations)
+  const dRaw = digitSumRaw(birthDay);
+  const mRaw = digitSumRaw(birthMonth);
+  const yRaw = digitSumRaw(birthYear);
 
-  const rawP1 = dRed + mRed;
-  const rawP2 = dRed + yRed;
+  const rawP1 = mRaw + dRaw;
+  const rawP2 = dRaw + yRaw;
+  const rawP3 = rawP1 + rawP2;
+  const rawP4 = mRaw + yRaw;
+
   const p1 = reduceDigits(rawP1);
   const p2 = reduceDigits(rawP2);
-  const rawP3 = p1 + p2;
-  const rawP4 = mRed + yRed;
   const p3 = reduceDigits(rawP3);
   const p4 = reduceDigits(rawP4);
 
-  const c1 = Math.abs(dRed - mRed);
-  const c2 = Math.abs(dRed - yRed);
+  const c1 = Math.abs(reduceDigits(dRaw) - reduceDigits(mRaw));
+  const c2 = Math.abs(reduceDigits(dRaw) - reduceDigits(yRaw));
   const c3 = Math.abs(c1 - c2);
-  const c4 = Math.abs(mRed - yRed);
+  const c4 = Math.abs(reduceDigits(mRaw) - reduceDigits(yRaw));
 
   const age = currentYear - birthYear;
   return [
