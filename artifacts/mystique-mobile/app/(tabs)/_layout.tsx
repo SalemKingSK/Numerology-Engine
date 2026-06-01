@@ -6,7 +6,6 @@ import { SymbolView } from "expo-symbols";
 import { Feather } from "@expo/vector-icons";
 import React from "react";
 import { Platform, StyleSheet, View, useColorScheme } from "react-native";
-
 import { useColors } from "@/hooks/useColors";
 
 function NativeTabLayout() {
@@ -17,12 +16,12 @@ function NativeTabLayout() {
         <Label>Calculate</Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="reading">
-        <Icon sf={{ default: "book", selected: "book.fill" }} />
+        <Icon sf={{ default: "sparkles", selected: "sparkles" }} />
         <Label>Reading</Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="profiles">
-        <Icon sf={{ default: "person.2", selected: "person.2.fill" }} />
-        <Label>Profiles</Label>
+        <Icon sf={{ default: "archivebox", selected: "archivebox.fill" }} />
+        <Label>Archive</Label>
       </NativeTabs.Trigger>
     </NativeTabs>
   );
@@ -51,15 +50,9 @@ function ClassicTabLayout() {
         },
         tabBarBackground: () =>
           isIOS ? (
-            <BlurView
-              intensity={80}
-              tint={isDark ? "dark" : "dark"}
-              style={StyleSheet.absoluteFill}
-            />
+            <BlurView intensity={80} tint={isDark ? "dark" : "dark"} style={StyleSheet.absoluteFill} />
           ) : isWeb ? (
-            <View
-              style={[StyleSheet.absoluteFill, { backgroundColor: colors.card }]}
-            />
+            <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.card }]} />
           ) : null,
       }}
     >
@@ -68,11 +61,7 @@ function ClassicTabLayout() {
         options={{
           title: "Calculate",
           tabBarIcon: ({ color }) =>
-            isIOS ? (
-              <SymbolView name="compass" tintColor={color} size={24} />
-            ) : (
-              <Feather name="compass" size={22} color={color} />
-            ),
+            isIOS ? <SymbolView name="compass" tintColor={color} size={24} /> : <Feather name="compass" size={22} color={color} />,
         }}
       />
       <Tabs.Screen
@@ -80,23 +69,15 @@ function ClassicTabLayout() {
         options={{
           title: "Reading",
           tabBarIcon: ({ color }) =>
-            isIOS ? (
-              <SymbolView name="book" tintColor={color} size={24} />
-            ) : (
-              <Feather name="book-open" size={22} color={color} />
-            ),
+            isIOS ? <SymbolView name="sparkles" tintColor={color} size={24} /> : <Feather name="star" size={22} color={color} />,
         }}
       />
       <Tabs.Screen
         name="profiles"
         options={{
-          title: "Profiles",
+          title: "Archive",
           tabBarIcon: ({ color }) =>
-            isIOS ? (
-              <SymbolView name="person.2" tintColor={color} size={24} />
-            ) : (
-              <Feather name="users" size={22} color={color} />
-            ),
+            isIOS ? <SymbolView name="archivebox" tintColor={color} size={24} /> : <Feather name="archive" size={22} color={color} />,
         }}
       />
     </Tabs>

@@ -1,0 +1,1 @@
+- [Mobile app architecture](mobile-app-arch.md) — full feature parity mobile rebuild: lib structure, context shape, screen layout

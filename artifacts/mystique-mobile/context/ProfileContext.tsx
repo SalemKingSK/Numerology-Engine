@@ -1,119 +1,83 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { generateNumerologyData } from "@/lib/numerology-engine";
+import { getAstroInsight } from "@/lib/astrology";
+import type { AstroInsightInput, NumerologyData, AstroInsightOutput, FullProfile } from "@/lib/types";
 
-import {
-  NumerologyProfile,
-  NumerologyReading,
-  calculateReading,
-} from "@/lib/numerology";
-
-const PROFILES_KEY = "@mystique_profiles";
+const PROFILES_KEY = "@mystique_profiles_v2";
 
 export interface SavedProfile {
   id: string;
-  profile: NumerologyProfile;
-  reading: NumerologyReading;
+  profile: FullProfile;
   savedAt: number;
 }
 
 interface ProfileContextValue {
-  currentProfile: NumerologyProfile | null;
-  currentReading: NumerologyReading | null;
+  currentInput: AstroInsightInput | null;
+  numerologyData: NumerologyData | null;
+  astrologyData: AstroInsightOutput | null;
   savedProfiles: SavedProfile[];
-  setCurrentProfile: (p: NumerologyProfile) => void;
-  calculate: (p: NumerologyProfile) => void;
+  isCalculated: boolean;
+  calculate: (input: AstroInsightInput) => void;
   saveCurrentProfile: () => Promise<void>;
   deleteProfile: (id: string) => Promise<void>;
   loadProfile: (saved: SavedProfile) => void;
-  isCalculated: boolean;
 }
 
 const ProfileContext = createContext<ProfileContextValue | null>(null);
 
 export function ProfileProvider({ children }: { children: React.ReactNode }) {
-  const [currentProfile, setCurrentProfileState] =
-    useState<NumerologyProfile | null>(null);
-  const [currentReading, setCurrentReading] =
-    useState<NumerologyReading | null>(null);
+  const [currentInput, setCurrentInput] = useState<AstroInsightInput | null>(null);
+  const [numerologyData, setNumerologyData] = useState<NumerologyData | null>(null);
+  const [astrologyData, setAstrologyData] = useState<AstroInsightOutput | null>(null);
   const [savedProfiles, setSavedProfiles] = useState<SavedProfile[]>([]);
   const [isCalculated, setIsCalculated] = useState(false);
 
   useEffect(() => {
-    loadSavedProfiles();
+    AsyncStorage.getItem(PROFILES_KEY).then(raw => {
+      if (raw) setSavedProfiles(JSON.parse(raw) as SavedProfile[]);
+    }).catch(() => {});
   }, []);
 
-  const loadSavedProfiles = async () => {
-    try {
-      const raw = await AsyncStorage.getItem(PROFILES_KEY);
-      if (raw) {
-        setSavedProfiles(JSON.parse(raw) as SavedProfile[]);
-      }
-    } catch {
-      // ignore storage errors
-    }
-  };
-
-  const setCurrentProfile = useCallback((p: NumerologyProfile) => {
-    setCurrentProfileState(p);
-    setCurrentReading(null);
-    setIsCalculated(false);
-  }, []);
-
-  const calculate = useCallback((p: NumerologyProfile) => {
-    const reading = calculateReading(p);
-    setCurrentProfileState(p);
-    setCurrentReading(reading);
+  const calculate = useCallback((input: AstroInsightInput) => {
+    const numData = generateNumerologyData(input);
+    const astroData = getAstroInsight(input);
+    setCurrentInput(input);
+    setNumerologyData(numData);
+    setAstrologyData(astroData);
     setIsCalculated(true);
   }, []);
 
   const saveCurrentProfile = useCallback(async () => {
-    if (!currentProfile || !currentReading) return;
-    const newEntry: SavedProfile = {
+    if (!currentInput || !numerologyData || !astrologyData) return;
+    const entry: SavedProfile = {
       id: Date.now().toString() + Math.random().toString(36).slice(2, 9),
-      profile: currentProfile,
-      reading: currentReading,
+      profile: { input: currentInput, numerology: numerologyData, astrology: astrologyData },
       savedAt: Date.now(),
     };
-    const updated = [newEntry, ...savedProfiles];
+    const updated = [entry, ...savedProfiles];
     setSavedProfiles(updated);
     await AsyncStorage.setItem(PROFILES_KEY, JSON.stringify(updated));
-  }, [currentProfile, currentReading, savedProfiles]);
+  }, [currentInput, numerologyData, astrologyData, savedProfiles]);
 
-  const deleteProfile = useCallback(
-    async (id: string) => {
-      const updated = savedProfiles.filter((p) => p.id !== id);
-      setSavedProfiles(updated);
-      await AsyncStorage.setItem(PROFILES_KEY, JSON.stringify(updated));
-    },
-    [savedProfiles]
-  );
+  const deleteProfile = useCallback(async (id: string) => {
+    const updated = savedProfiles.filter(p => p.id !== id);
+    setSavedProfiles(updated);
+    await AsyncStorage.setItem(PROFILES_KEY, JSON.stringify(updated));
+  }, [savedProfiles]);
 
   const loadProfile = useCallback((saved: SavedProfile) => {
-    setCurrentProfileState(saved.profile);
-    setCurrentReading(saved.reading);
+    setCurrentInput(saved.profile.input);
+    setNumerologyData(saved.profile.numerology);
+    setAstrologyData(saved.profile.astrology);
     setIsCalculated(true);
   }, []);
 
   return (
-    <ProfileContext.Provider
-      value={{
-        currentProfile,
-        currentReading,
-        savedProfiles,
-        setCurrentProfile,
-        calculate,
-        saveCurrentProfile,
-        deleteProfile,
-        loadProfile,
-        isCalculated,
-      }}
-    >
+    <ProfileContext.Provider value={{
+      currentInput, numerologyData, astrologyData, savedProfiles,
+      isCalculated, calculate, saveCurrentProfile, deleteProfile, loadProfile,
+    }}>
       {children}
     </ProfileContext.Provider>
   );
