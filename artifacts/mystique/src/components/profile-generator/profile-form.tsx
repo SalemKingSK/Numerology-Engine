@@ -78,7 +78,19 @@ export function ProfileForm({
   React.useEffect(() => {
     if (searchQuery.trim().length > 1) {
       const q = searchQuery.toLowerCase();
-      setSearchResults(famousBirthdays.filter(p => p.name.toLowerCase().includes(q) || (p.tags && p.tags.some(t => t.toLowerCase().includes(q)))).slice(0, 20));
+      const matched = famousBirthdays.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        (p.tags && p.tags.some(t => t.toLowerCase().includes(q)))
+      );
+      // Rank: exact name match first, then name-contains, then tag-only matches
+      matched.sort((a, b) => {
+        const aName = a.name.toLowerCase();
+        const bName = b.name.toLowerCase();
+        const aExact = aName === q ? 0 : aName.startsWith(q) ? 1 : aName.includes(q) ? 2 : 3;
+        const bExact = bName === q ? 0 : bName.startsWith(q) ? 1 : bName.includes(q) ? 2 : 3;
+        return aExact - bExact;
+      });
+      setSearchResults(matched.slice(0, 20));
       setIsSearchOpen(true);
     } else {
       setSearchResults([]);
